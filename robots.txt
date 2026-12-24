@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://sjcj20073.github.io/wage_2027/sitemap.xml
