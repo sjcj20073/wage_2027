@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>노페이스 쇼츠 30초 대본·후킹·자막 타이밍 생성기 | AUTO MONEY LAB</title>
+<meta name="description" content="상품·주제, 타깃, 핵심 수치, CTA 링크를 넣으면 0~3초 후킹 3안, 3~20초 본론, 20~30초 CTA 컷별 타임라인과 고정댓글 초안을 즉시 생성하는 무료 도구.">
+<style>
+:root{
+  --ivory:#FBF8F3; --paper:#FFFFFF; --emerald:#146356; --emerald-d:#0E4A41;
+  --mint:#E7F1EE; --mint-2:#F2F8F6; --navy:#16212B; --navy-2:#33424E; --muted:#62717B;
+  --line:#E7DFD3; --line-2:#F0EAE1;
+  --gold:#A9741C; --gold-bg:#FBF1DC; --red:#B93A2C; --red-bg:#FBEAE7;
+  --amber:#9A6410; --amber-bg:#FCF3E0; --green:#177247; --green-bg:#E6F4EC;
+  --r-lg:20px; --r-md:14px; --r-sm:10px;
+  --shadow:0 1px 2px rgba(22,33,43,.04), 0 10px 28px rgba(22,33,43,.06);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ivory);color:var(--navy);
+  font-family:"Apple SD Gothic Neo","Pretendard","Noto Sans KR","Malgun Gothic",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  font-size:16px;line-height:1.6;word-break:keep-all;overflow-wrap:anywhere;overflow-x:hidden}
+a{color:var(--emerald);text-decoration:none}
+a:hover{text-decoration:underline}
+button,input,select,textarea{font:inherit;color:inherit}
+img{max-width:100%}
+.wrap{width:100%;max-width:1120px;margin:0 auto;padding:0 18px}
+.topbar{position:sticky;top:0;z-index:50;background:rgba(251,248,243,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line-2)}
+.topbar-in{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:54px}
+.back{display:inline-flex;align-items:center;gap:6px;font-weight:800;font-size:14px;padding:8px 13px;border-radius:999px;background:var(--paper);border:1px solid var(--line);white-space:nowrap;color:var(--navy)}
+.back:hover{text-decoration:none;border-color:var(--emerald);color:var(--emerald)}
+.brand{font-size:11px;letter-spacing:.1em;color:var(--muted);font-weight:800;white-space:nowrap}
+@media (max-width:440px){.brand{display:none}}
+.hero{padding:32px 0 8px}
+.hero .kicker{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:800;color:var(--emerald);background:var(--mint);padding:5px 11px;border-radius:999px;letter-spacing:.01em}
+.hero h1{font-size:clamp(25px,4.2vw,40px);line-height:1.22;margin:12px 0 10px;letter-spacing:-.02em}
+.hero .lead{font-size:16px;color:var(--navy-2);max-width:800px;margin:0 0 14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:5px 11px;color:var(--navy-2)}
+.chip b{color:var(--emerald);font-weight:800}
+.chip.gold{background:var(--gold-bg);border-color:#EBD6A8}
+.chip.gold b{color:var(--gold)}
+.flow{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:14px 0 0;font-size:12.5px;font-weight:700;color:var(--navy-2)}
+.flow li{display:inline-flex;align-items:center;gap:6px;background:var(--paper);border:1px solid var(--line);padding:6px 11px 6px 6px;border-radius:999px}
+.flow li b{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;background:var(--emerald);color:#fff;font-size:11px}
+main{padding-bottom:20px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:20px;align-items:start;margin-top:20px}
+@media (max-width:900px){.layout{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--shadow);padding:20px}
+.card h2{font-size:17px;margin:0 0 4px;letter-spacing:-.01em}
+.card .sub{font-size:13px;color:var(--muted);margin:0 0 16px}
+.field{display:block;margin-bottom:13px;min-width:0}
+.field>span{display:block;font-size:13px;font-weight:800;color:var(--navy-2);margin-bottom:6px}
+.field small{display:block;font-weight:500;color:var(--muted);font-size:12px;margin-top:5px;line-height:1.45}
+input[type=text],input[type=number],select,textarea{width:100%;min-height:46px;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;background:#fff;font-size:16px;outline:none;transition:border-color .15s, box-shadow .15s;appearance:none;-webkit-appearance:none}
+select{background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);background-position:calc(100% - 18px) 21px,calc(100% - 13px) 21px;background-size:5px 5px,5px 5px;background-repeat:no-repeat;padding-right:34px}
+input:focus,select:focus,textarea:focus{border-color:var(--emerald);box-shadow:0 0 0 3px rgba(20,99,86,.12)}
+input[type=number]{font-variant-numeric:tabular-nums}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.row2>.field{margin-bottom:13px}
+@media (max-width:360px){.row2{grid-template-columns:1fr}}
+.check{display:flex;align-items:center;gap:10px;min-height:44px;font-size:14px;font-weight:700;color:var(--navy-2);cursor:pointer}
+.check input{width:20px;height:20px;min-height:0;accent-color:var(--emerald);flex:0 0 auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 18px;border:0;border-radius:12px;background:var(--emerald);color:#fff;font-weight:800;font-size:15px;cursor:pointer;text-align:center;line-height:1.3;transition:background .15s, transform .05s;white-space:nowrap}
+.btn:hover{background:var(--emerald-d);text-decoration:none}
+.btn:active{transform:translateY(1px)}
+.btn.block{width:100%}
+.btn.ghost{background:var(--paper);color:var(--emerald);border:1.5px solid var(--emerald)}
+.btn.ghost:hover{background:var(--mint)}
+.btn.dark{background:var(--navy)}
+.btn.dark:hover{background:#0C151D}
+.btn.sm{min-height:40px;padding:0 14px;font-size:13.5px;border-radius:10px}
+.btn-row{display:flex;flex-wrap:wrap;gap:10px}
+.btn-row>.btn{flex:1 1 160px}
+.res-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:12px}
+.res-head h2{margin:0}
+.result .divider{height:1px;background:var(--line-2);margin:14px 0}
+.big-metric{display:flex;flex-direction:column;gap:2px;padding:14px 16px;border-radius:14px;background:var(--mint-2);border:1px solid #D5E6E1;margin-bottom:12px}
+.big-metric.warn{background:var(--amber-bg);border-color:#EFD9AC}
+.big-metric.danger{background:var(--red-bg);border-color:#EFC6BF}
+.big-metric .lbl{font-size:12.5px;color:var(--muted);font-weight:800}
+.big-metric .val{font-size:30px;font-weight:900;letter-spacing:-.02em;line-height:1.2;font-variant-numeric:tabular-nums}
+.big-metric .hint{font-size:12.5px;color:var(--muted)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin:10px 0 14px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:12px;padding:11px 12px;min-width:0}
+.kpi .k{font-size:12px;color:var(--muted);font-weight:700}
+.kpi .v{font-size:18px;font-weight:900;margin-top:2px;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.kpi .s{font-size:11.5px;color:var(--muted);line-height:1.4}
+.tbl{width:100%;border-collapse:collapse;font-size:14px}
+.tbl th,.tbl td{padding:9px 6px;border-bottom:1px solid var(--line-2);text-align:left;vertical-align:top}
+.tbl th{font-size:12px;color:var(--muted);font-weight:700}
+.tbl td:last-child,.tbl th:last-child{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tbl tr:last-child td{border-bottom:0;font-weight:800}
+.tbl.t-left td:last-child{text-align:left;white-space:normal}
+.alert{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:12px;font-size:13.5px;font-weight:700;margin:10px 0;line-height:1.5}
+.alert.ok{background:var(--green-bg);color:#12583A;border:1px solid #C6E5D2}
+.alert.warn{background:var(--amber-bg);color:#7A4E0C;border:1px solid #F0D9AC}
+.alert.danger{background:var(--red-bg);color:#8E2A1E;border:1px solid #EFC4BD}
+.alert.info{background:var(--mint-2);color:#134E45;border:1px solid #CFE3DE}
+.badge{display:inline-block;font-size:12px;font-weight:800;padding:3px 9px;border-radius:999px;white-space:nowrap;line-height:1.5}
+.badge.green{background:var(--green-bg);color:var(--green)}
+.badge.amber{background:var(--amber-bg);color:var(--amber)}
+.badge.red{background:var(--red-bg);color:var(--red)}
+.badge.mint{background:var(--mint);color:var(--emerald)}
+.badge.navy{background:var(--navy);color:#fff}
+.locked{position:relative;border-radius:14px;border:1px dashed #C9BFAE;background:#FFFDF8;padding:14px 16px;overflow:hidden;margin:12px 0}
+.locked .lk-line{filter:blur(5px);user-select:none;font-size:14px;color:var(--navy-2);line-height:1.85}
+.locked .lk-over{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:2px;background:rgba(255,253,248,.38);font-weight:900;font-size:13.5px;color:var(--navy);text-align:center;padding:0 14px}
+.locked .lk-over small{font-weight:600;color:var(--muted);font-size:12px}
+.cta-box{display:flex;flex-direction:column;gap:12px;margin-top:16px;padding:16px;border-radius:16px;background:linear-gradient(135deg,#F2F8F6,#FBF6EA);border:1px solid #DCE9E4}
+.cta-box .t{font-weight:900;font-size:15px}
+.cta-box p{margin:4px 0 0;font-size:13.5px;color:var(--navy-2)}
+.cta-box .price{font-weight:900;color:var(--gold)}
+.cta-box .btn-row .btn{flex:1 1 190px;white-space:normal}
+.note{font-size:12px;color:var(--muted);line-height:1.55;margin:10px 0 0}
+.sr{position:absolute!important;left:-9999px;top:0;width:1px;height:1px;opacity:0;pointer-events:none}
+.foot{border-top:1px solid var(--line-2);margin-top:30px;padding:18px 0 40px;font-size:12.5px;color:var(--muted);line-height:1.6}
+#toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,18px);background:var(--navy);color:#fff;padding:11px 18px;border-radius:999px;font-size:14px;font-weight:700;opacity:0;pointer-events:none;transition:.2s;z-index:99;max-width:calc(100vw - 32px);text-align:center}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+pre.code{white-space:pre-wrap;word-break:break-word;background:#F7F4EE;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:13px;line-height:1.65;margin:0;max-height:340px;overflow:auto;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.stack>*+*{margin-top:12px}
+@media (max-width:560px){
+  .res-head{flex-wrap:wrap}
+  .res-head>.btn, .res-head>.btn-row{width:100%;flex:1 1 100%}
+  .res-head>.btn-row .btn{flex:1 1 0;min-width:0;padding:0 10px}
+  .res-head h2{flex:1 1 auto}
+}
+
+.cuts{display:flex;flex-direction:column;gap:10px;margin-top:6px}
+.cut{border:1px solid var(--line);border-radius:12px;background:#FFFDF9;padding:11px 13px}
+.cut .ct-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px}
+.cut .time{font-size:11.5px;font-weight:900;color:#fff;background:var(--navy);border-radius:999px;padding:2px 9px;font-variant-numeric:tabular-nums}
+.cut .role{font-size:12px;font-weight:800;color:var(--emerald)}
+.cut .sub{font-size:15px;font-weight:900;color:var(--navy);line-height:1.45}
+.cut .dir{font-size:12.5px;color:var(--muted);margin-top:3px;line-height:1.5}
+.hook-list{margin:0;padding-left:20px;font-size:14px;line-height:1.8;color:var(--navy-2);font-weight:600}
+.comment-box{white-space:pre-wrap;background:var(--mint-2);border:1px solid #D5E6E1;border-radius:12px;padding:12px 14px;font-size:13.5px;line-height:1.7;color:var(--navy-2);margin-top:6px}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="wrap topbar-in"><a class="back" href="index.html">← 통합 대시보드로</a><span class="brand">AUTO MONEY LAB · 실동작 샘플 10</span></div></header>
+<section class="hero"><div class="wrap">
+<span class="kicker">09 · 노페이스 쇼츠 대본 생성기</span>
+<h1>노페이스 쇼츠 30초 대본·후킹·자막 타이밍 생성기</h1>
+<p class="lead">상품·주제와 타깃, 핵심 수치, CTA 링크만 넣으면 0~3초 후킹 3안 → 3~20초 본론 3컷 → 20~30초 CTA 2컷의 자막 타임라인과 고정댓글 초안이 자동으로 완성됩니다.</p>
+<div class="chips"><span class="chip">수익 모델 · <b>무료 도구 → 쇼츠 유입 → 상품 판매</b></span><span class="chip">유입 · 쇼츠 · 릴스 · 스레드</span><span class="chip gold">CTA 링크 8종 실제 URL</span></div>
+<ol class="flow"><li><b>1</b>주제·타깃·수치 입력</li><li><b>2</b>후킹 3안 · 6컷 타임라인</li><li><b>3</b>대본·고정댓글 복사</li><li><b>4</b>CTA 링크로 유입</li></ol>
+</div></section>
+<main><div class="wrap">
+<div class="layout">
+  <section class="card">
+    <h2>쇼츠 소재 입력</h2>
+    <p class="sub">입력하는 순간 30초 타임라인과 고정댓글이 새로 만들어집니다.</p>
+    <label class="field"><span>상품 / 주제</span><input id="topic" type="text" value="2027 알바 주휴수당 계산기" autocomplete="off"></label>
+    <div class="row2">
+      <label class="field"><span>타깃</span><input id="target" type="text" value="알바생·사장님" autocomplete="off"></label>
+      <label class="field"><span>핵심 수치</span><input id="stat" type="text" value="주 15시간 넘으면 주휴수당" autocomplete="off"></label>
+    </div>
+    <label class="field"><span>CTA 링크 (프로필·고정댓글에 넣을 URL)</span>
+      <select id="cta">
+        <option value="wageweb" selected>2027 최저임금 알바 급여계산기 무료 웹 · 무료</option>
+        <option value="sajuweb">2027 정미년 무료 사주 풀이 웹 · 무료</option>
+        <option value="saju">2027 정미년 사주 리포트 생성기 · 9,900원</option>
+        <option value="seller">셀러 실마진·정산 장부 · 29,000원</option>
+        <option value="cafe">카페·식당 원가율 계산기 · 19,000원</option>
+        <option value="karrot">당근 광고 성과 리포트 v1.0 · 49,000원</option>
+        <option value="a50">학원 응대 문구 템플릿 50종 · 19,900원</option>
+        <option value="afree">학원 응대 문구 무료 샘플 10종 · 무료</option>
+      </select></label>
+    <button class="btn block" id="run" type="button">30초 대본 생성하기</button>
+    <p class="note">노페이스(얼굴·목소리 노출 최소화) 쇼츠용 뼈대입니다. 핵심 수치는 실제 확인된 숫자로 바꿔 넣고, 과장·보장 표현은 피하세요.</p>
+  </section>
+
+  <section class="card result">
+    <div class="res-head">
+      <h2>쇼츠 30초 대본 · 자막 타임라인</h2>
+      <span class="btn-row" style="flex:0 0 auto">
+        <button class="btn ghost sm" type="button" data-copy="#outText" data-msg="쇼츠 대본 복사 완료!">대본 복사</button>
+        <button class="btn ghost sm" type="button" data-copy="#commentText" data-msg="고정댓글 복사 완료!">댓글 복사</button>
+      </span>
+    </div>
+
+    <div class="sec-t" style="margin-top:4px">후킹 3안 (0~3초)</div>
+    <ol class="hook-list" id="hooks"></ol>
+
+    <div class="sec-t">컷별 타임라인 (0~3초 후킹 / 3~20초 본론 / 20~30초 CTA)</div>
+    <div class="cuts" id="cuts"></div>
+
+    <div class="sec-t">고정댓글 초안</div>
+    <div class="comment-box" id="commentBox"></div>
+
+    <div class="cta-box">
+      <div>
+        <div class="t">CTA 링크 미리보기</div>
+        <p id="ctaNote"></p>
+      </div>
+      <div class="btn-row">
+        <a class="btn ghost" id="prodLink" href="https://sjcj20073.github.io/wage_2027/" target="_blank" rel="noopener">CTA 링크 →</a>
+      </div>
+      <p class="note">쇼츠는 얼굴 없이도 화면 녹화·손글씨 카드·자막으로 만들 수 있습니다. 업로드 전 자막 오탈자와 무음 구간을 꼭 확인하세요.</p>
+    </div>
+  </section>
+</div>
+<textarea id="outText" class="sr" readonly aria-hidden="true"></textarea>
+<textarea id="commentText" class="sr" readonly aria-hidden="true"></textarea>
+</div></main>
+<footer class="foot"><div class="wrap">본 도구의 계산·진단·문구는 참고·예시용이며 수익을 보장하지 않습니다. · 외부 리소스 없는 오프라인 HTML · AUTO MONEY LAB 2026</div></footer>
+<div id="toast" role="status" aria-live="polite"></div>
+<script>
+const $=(s,r=document)=>r.querySelector(s);
+const $$=(s,r=document)=>Array.from(r.querySelectorAll(s));
+const fmt=n=>(Math.round(Number(n)||0)).toLocaleString('ko-KR');
+const won=n=>fmt(n)+'원';
+function num(sel,def=0){const el=$(sel);if(!el)return def;const v=Number(String(el.value).replace(/,/g,''));return isFinite(v)?v:def;}
+function setText(sel,v){const el=$(sel);if(el)el.textContent=v;}
+function setHTML(sel,v){const el=$(sel);if(el)el.innerHTML=v;}
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function toast(msg){const t=$('#toast');if(!t)return;t.textContent=msg;t.classList.add('show');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('show'),2200);}
+async function copyText(txt,msg){
+  txt=String(txt==null?'':txt);
+  let ok=false;
+  try{if(navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(txt);ok=true;}}catch(e){}
+  if(!ok){const ta=document.createElement('textarea');ta.value=txt;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.top='-1000px';document.body.appendChild(ta);ta.select();try{ok=document.execCommand('copy');}catch(e){}ta.remove();}
+  toast(ok?(msg||'복사 완료!'):'복사 실패 — 길게 눌러 직접 복사해 주세요');
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-copy]');if(!b)return;
+  const sel=b.getAttribute('data-copy');const el=$(sel);if(!el)return;
+  const isField=(el.tagName==='TEXTAREA'||el.tagName==='INPUT');
+  copyText(isField?el.value:el.textContent,b.getAttribute('data-msg')||'복사 완료!');
+});
+
+
+const PRODS={
+ saju:{name:'2027 정미년 신년운세 사주 리포트 생성기',price:'9,900원',url:'https://ctee.kr/item/store/137595'},
+ seller:{name:'2027 온라인 셀러 실마진·정산 통합 장부 HTML+엑셀 3종',price:'29,000원',url:'https://ctee.kr/item/store/137606'},
+ cafe:{name:'2027 카페·식당 원가율·메뉴마진·배달수수료 계산기',price:'19,000원',url:'https://ctee.kr/item/store/137603'},
+ karrot:{name:'당근 광고 OpenAPI 성과 리포트·예산경보 프로그램 v1.0',price:'49,000원',url:'https://ctee.kr/item/store/137594'},
+ a50:{name:'학원 응대 문구 템플릿 50종',price:'19,900원',url:'https://ctee.kr/item/store/137572'},
+ afree:{name:'학부모 응대 문구 무료 샘플 10종',price:'무료',url:'https://ctee.kr/item/store/137571'},
+ sajuweb:{name:'2027 정미년 무료 사주 풀이 웹',price:'무료',url:'https://sjcj20073.github.io/saju_2027/'},
+ wageweb:{name:'2027 최저임금 알바 급여계산기 무료 웹',price:'무료',url:'https://sjcj20073.github.io/wage_2027/'}
+};
+
+function build(){
+  const topic=($('#topic').value||'주제').trim();
+  const target=($('#target').value||'초보').trim();
+  const stat=($('#stat').value||'핵심 포인트').trim();
+  const p=PRODS[$('#cta').value];
+
+  const hooks=[
+    `${target}, ${stat} — 아직도 모르셨나요?`,
+    `${stat}. 모르고 지나가면 그대로 손해입니다.`,
+    `${target}이라면 이건 꼭 확인하세요 — ${topic}`
+  ];
+  const cuts=[
+    {t:'0:00–0:03',role:'후킹',sub:`${stat}`,dir:`나레이션: "${target}, ${stat}. 지금부터 30초만 보세요." · 화면: 얼굴 없이 손글씨 카드 + 큰 숫자 강조 (대비 색 1개)`},
+    {t:'0:03–0:09',role:'본론 ① 문제 공감',sub:'이런 적 있으신가요?',dir:`나레이션: "${target} 대부분이 이 부분을 그냥 넘깁니다. 몰라서 손해 보는 경우가 많아요." · 화면: 체크리스트 화면 녹화 + 빨간 체크`},
+    {t:'0:09–0:15',role:'본론 ② 핵심 1',sub:`${topic} — 핵심 1`,dir:'나레이션: "첫째, 기준부터 확인하세요. 기준만 알면 계산이 3초면 끝납니다." · 화면: 실제 도구 화면 클로즈업'},
+    {t:'0:15–0:20',role:'본론 ③ 핵심 2',sub:'직접 계산해 보세요',dir:'나레이션: "둘째, 숫자로 직접 확인하세요. 감으로 정하면 틀립니다." · 화면: 입력 → 결과가 바뀌는 3초 장면'},
+    {t:'0:20–0:25',role:'CTA ①',sub:'무료로 확인하기',dir:`나레이션: "전체 내용은 프로필 상단 링크에서 무료로 확인할 수 있습니다." · 화면: 링크 강조 + 화살표 2번 깜빡임`},
+    {t:'0:25–0:30',role:'CTA ②',sub:'저장 · 공유',dir:`나레이션: "${p.name}, 아래 링크에 있습니다. 저장해 두고 필요할 때 보세요." · 화면: 저장·공유 아이콘 + 링크 ${p.url}`}
+  ];
+
+  $('#hooks').innerHTML=hooks.map(h=>`<li>${esc(h)}</li>`).join('');
+  $('#cuts').innerHTML=cuts.map(c=>`<div class="cut"><div class="ct-head"><span class="time">${c.t}</span><span class="role">${esc(c.role)}</span></div><div class="sub">${esc(c.sub)}</div><div class="dir">${esc(c.dir)}</div></div>`).join('');
+
+  const comment=`${stat}\n${topic} 전체 내용은 프로필 상단 링크에서 무료로 확인하세요 → ${p.url}\n궁금한 점은 댓글로 남겨 주세요!`;
+  $('#commentBox').textContent=comment;
+  $('#commentText').value=comment;
+
+  const a=$('#prodLink');a.href=p.url;a.textContent=`CTA 링크 · ${p.name} (${p.price}) →`;
+  setText('#ctaNote',`마지막 CTA 컷과 고정댓글에 들어가는 링크: ${p.url}`);
+
+  const txt=`[노페이스 쇼츠 30초 대본] ${topic}
+타깃: ${target} · 핵심 수치: ${stat} · CTA: ${p.name} (${p.price}) ${p.url}
+
+[후킹 3안]
+1. ${hooks[0]}
+2. ${hooks[1]}
+3. ${hooks[2]}
+
+[컷별 타임라인]
+${cuts.map(c=>`${c.t} ${c.role}\n  자막: ${c.sub}\n  ${c.dir}`).join('\n')}
+
+[고정댓글]
+${comment}`;
+  $('#outText').value=txt;
+}
+['#topic','#target','#stat','#cta'].forEach(s=>{const el=$(s);el.addEventListener('input',build);el.addEventListener('change',build);});
+$('#run').addEventListener('click',build);
+build();
+</script>
+</body>
+</html>
