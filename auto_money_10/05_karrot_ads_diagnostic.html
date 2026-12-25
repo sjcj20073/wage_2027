@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>당근 광고비 낭비 진단·예산경보 시뮬레이터 | AUTO MONEY LAB</title>
+<meta name="description" content="일 예산·노출·클릭·전환·객단가로 CTR·CPC·CPA·ROAS를 계산하고 예산 소진 경고와 개선 액션 3개를 자동 도출하는 무료 진단 도구.">
+<style>
+:root{
+  --ivory:#FBF8F3; --paper:#FFFFFF; --emerald:#146356; --emerald-d:#0E4A41;
+  --mint:#E7F1EE; --mint-2:#F2F8F6; --navy:#16212B; --navy-2:#33424E; --muted:#62717B;
+  --line:#E7DFD3; --line-2:#F0EAE1;
+  --gold:#A9741C; --gold-bg:#FBF1DC; --red:#B93A2C; --red-bg:#FBEAE7;
+  --amber:#9A6410; --amber-bg:#FCF3E0; --green:#177247; --green-bg:#E6F4EC;
+  --r-lg:20px; --r-md:14px; --r-sm:10px;
+  --shadow:0 1px 2px rgba(22,33,43,.04), 0 10px 28px rgba(22,33,43,.06);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ivory);color:var(--navy);
+  font-family:"Apple SD Gothic Neo","Pretendard","Noto Sans KR","Malgun Gothic",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  font-size:16px;line-height:1.6;word-break:keep-all;overflow-wrap:anywhere;overflow-x:hidden}
+a{color:var(--emerald);text-decoration:none}
+a:hover{text-decoration:underline}
+button,input,select,textarea{font:inherit;color:inherit}
+img{max-width:100%}
+.wrap{width:100%;max-width:1120px;margin:0 auto;padding:0 18px}
+.topbar{position:sticky;top:0;z-index:50;background:rgba(251,248,243,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line-2)}
+.topbar-in{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:54px}
+.back{display:inline-flex;align-items:center;gap:6px;font-weight:800;font-size:14px;padding:8px 13px;border-radius:999px;background:var(--paper);border:1px solid var(--line);white-space:nowrap;color:var(--navy)}
+.back:hover{text-decoration:none;border-color:var(--emerald);color:var(--emerald)}
+.brand{font-size:11px;letter-spacing:.1em;color:var(--muted);font-weight:800;white-space:nowrap}
+@media (max-width:440px){.brand{display:none}}
+.hero{padding:32px 0 8px}
+.hero .kicker{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:800;color:var(--emerald);background:var(--mint);padding:5px 11px;border-radius:999px;letter-spacing:.01em}
+.hero h1{font-size:clamp(25px,4.2vw,40px);line-height:1.22;margin:12px 0 10px;letter-spacing:-.02em}
+.hero .lead{font-size:16px;color:var(--navy-2);max-width:800px;margin:0 0 14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:5px 11px;color:var(--navy-2)}
+.chip b{color:var(--emerald);font-weight:800}
+.chip.gold{background:var(--gold-bg);border-color:#EBD6A8}
+.chip.gold b{color:var(--gold)}
+.flow{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:14px 0 0;font-size:12.5px;font-weight:700;color:var(--navy-2)}
+.flow li{display:inline-flex;align-items:center;gap:6px;background:var(--paper);border:1px solid var(--line);padding:6px 11px 6px 6px;border-radius:999px}
+.flow li b{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;background:var(--emerald);color:#fff;font-size:11px}
+main{padding-bottom:20px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:20px;align-items:start;margin-top:20px}
+@media (max-width:900px){.layout{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--shadow);padding:20px}
+.card h2{font-size:17px;margin:0 0 4px;letter-spacing:-.01em}
+.card .sub{font-size:13px;color:var(--muted);margin:0 0 16px}
+.field{display:block;margin-bottom:13px;min-width:0}
+.field>span{display:block;font-size:13px;font-weight:800;color:var(--navy-2);margin-bottom:6px}
+.field small{display:block;font-weight:500;color:var(--muted);font-size:12px;margin-top:5px;line-height:1.45}
+input[type=text],input[type=number],select,textarea{width:100%;min-height:46px;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;background:#fff;font-size:16px;outline:none;transition:border-color .15s, box-shadow .15s;appearance:none;-webkit-appearance:none}
+select{background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);background-position:calc(100% - 18px) 21px,calc(100% - 13px) 21px;background-size:5px 5px,5px 5px;background-repeat:no-repeat;padding-right:34px}
+input:focus,select:focus,textarea:focus{border-color:var(--emerald);box-shadow:0 0 0 3px rgba(20,99,86,.12)}
+input[type=number]{font-variant-numeric:tabular-nums}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.row2>.field{margin-bottom:13px}
+@media (max-width:360px){.row2{grid-template-columns:1fr}}
+.check{display:flex;align-items:center;gap:10px;min-height:44px;font-size:14px;font-weight:700;color:var(--navy-2);cursor:pointer}
+.check input{width:20px;height:20px;min-height:0;accent-color:var(--emerald);flex:0 0 auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 18px;border:0;border-radius:12px;background:var(--emerald);color:#fff;font-weight:800;font-size:15px;cursor:pointer;text-align:center;line-height:1.3;transition:background .15s, transform .05s;white-space:nowrap}
+.btn:hover{background:var(--emerald-d);text-decoration:none}
+.btn:active{transform:translateY(1px)}
+.btn.block{width:100%}
+.btn.ghost{background:var(--paper);color:var(--emerald);border:1.5px solid var(--emerald)}
+.btn.ghost:hover{background:var(--mint)}
+.btn.dark{background:var(--navy)}
+.btn.dark:hover{background:#0C151D}
+.btn.sm{min-height:40px;padding:0 14px;font-size:13.5px;border-radius:10px}
+.btn-row{display:flex;flex-wrap:wrap;gap:10px}
+.btn-row>.btn{flex:1 1 160px}
+.res-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:12px}
+.res-head h2{margin:0}
+.result .divider{height:1px;background:var(--line-2);margin:14px 0}
+.big-metric{display:flex;flex-direction:column;gap:2px;padding:14px 16px;border-radius:14px;background:var(--mint-2);border:1px solid #D5E6E1;margin-bottom:12px}
+.big-metric.warn{background:var(--amber-bg);border-color:#EFD9AC}
+.big-metric.danger{background:var(--red-bg);border-color:#EFC6BF}
+.big-metric .lbl{font-size:12.5px;color:var(--muted);font-weight:800}
+.big-metric .val{font-size:30px;font-weight:900;letter-spacing:-.02em;line-height:1.2;font-variant-numeric:tabular-nums}
+.big-metric .hint{font-size:12.5px;color:var(--muted)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin:10px 0 14px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:12px;padding:11px 12px;min-width:0}
+.kpi .k{font-size:12px;color:var(--muted);font-weight:700}
+.kpi .v{font-size:18px;font-weight:900;margin-top:2px;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.kpi .s{font-size:11.5px;color:var(--muted);line-height:1.4}
+.tbl{width:100%;border-collapse:collapse;font-size:14px}
+.tbl th,.tbl td{padding:9px 6px;border-bottom:1px solid var(--line-2);text-align:left;vertical-align:top}
+.tbl th{font-size:12px;color:var(--muted);font-weight:700}
+.tbl td:last-child,.tbl th:last-child{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tbl tr:last-child td{border-bottom:0;font-weight:800}
+.tbl.t-left td:last-child{text-align:left;white-space:normal}
+.alert{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:12px;font-size:13.5px;font-weight:700;margin:10px 0;line-height:1.5}
+.alert.ok{background:var(--green-bg);color:#12583A;border:1px solid #C6E5D2}
+.alert.warn{background:var(--amber-bg);color:#7A4E0C;border:1px solid #F0D9AC}
+.alert.danger{background:var(--red-bg);color:#8E2A1E;border:1px solid #EFC4BD}
+.alert.info{background:var(--mint-2);color:#134E45;border:1px solid #CFE3DE}
+.badge{display:inline-block;font-size:12px;font-weight:800;padding:3px 9px;border-radius:999px;white-space:nowrap;line-height:1.5}
+.badge.green{background:var(--green-bg);color:var(--green)}
+.badge.amber{background:var(--amber-bg);color:var(--amber)}
+.badge.red{background:var(--red-bg);color:var(--red)}
+.badge.mint{background:var(--mint);color:var(--emerald)}
+.badge.navy{background:var(--navy);color:#fff}
+.locked{position:relative;border-radius:14px;border:1px dashed #C9BFAE;background:#FFFDF8;padding:14px 16px;overflow:hidden;margin:12px 0}
+.locked .lk-line{filter:blur(5px);user-select:none;font-size:14px;color:var(--navy-2);line-height:1.85}
+.locked .lk-over{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:2px;background:rgba(255,253,248,.38);font-weight:900;font-size:13.5px;color:var(--navy);text-align:center;padding:0 14px}
+.locked .lk-over small{font-weight:600;color:var(--muted);font-size:12px}
+.cta-box{display:flex;flex-direction:column;gap:12px;margin-top:16px;padding:16px;border-radius:16px;background:linear-gradient(135deg,#F2F8F6,#FBF6EA);border:1px solid #DCE9E4}
+.cta-box .t{font-weight:900;font-size:15px}
+.cta-box p{margin:4px 0 0;font-size:13.5px;color:var(--navy-2)}
+.cta-box .price{font-weight:900;color:var(--gold)}
+.cta-box .btn-row .btn{flex:1 1 190px;white-space:normal}
+.note{font-size:12px;color:var(--muted);line-height:1.55;margin:10px 0 0}
+.sr{position:absolute!important;left:-9999px;top:0;width:1px;height:1px;opacity:0;pointer-events:none}
+.foot{border-top:1px solid var(--line-2);margin-top:30px;padding:18px 0 40px;font-size:12.5px;color:var(--muted);line-height:1.6}
+#toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,18px);background:var(--navy);color:#fff;padding:11px 18px;border-radius:999px;font-size:14px;font-weight:700;opacity:0;pointer-events:none;transition:.2s;z-index:99;max-width:calc(100vw - 32px);text-align:center}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+pre.code{white-space:pre-wrap;word-break:break-word;background:#F7F4EE;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:13px;line-height:1.65;margin:0;max-height:340px;overflow:auto;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.stack>*+*{margin-top:12px}
+@media (max-width:560px){
+  .res-head{flex-wrap:wrap}
+  .res-head>.btn, .res-head>.btn-row{width:100%;flex:1 1 100%}
+  .res-head>.btn-row .btn{flex:1 1 0;min-width:0;padding:0 10px}
+  .res-head h2{flex:1 1 auto}
+}
+
+.acts{list-style:none;padding:0;margin:8px 0 0;display:flex;flex-direction:column;gap:10px}
+.acts li{display:flex;gap:10px;align-items:flex-start;background:#FFFDF9;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14px;font-weight:600;color:var(--navy-2);line-height:1.55}
+.acts li b{flex:0 0 24px;height:24px;border-radius:50%;background:var(--emerald);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:12px}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="wrap topbar-in"><a class="back" href="index.html">← 통합 대시보드로</a><span class="brand">AUTO MONEY LAB · 실동작 샘플 10</span></div></header>
+<section class="hero"><div class="wrap">
+<span class="kicker">05 · 당근 광고비 진단</span>
+<h1>당근 광고비 낭비 진단·예산경보 시뮬레이터</h1>
+<p class="lead">일 예산, 노출·클릭·전환, 객단가를 넣으면 CTR·CPC·CPA·ROAS를 계산해 예산이 새는 지점을 경고하고, 지금 바로 할 개선 액션 3개를 자동으로 뽑아 줍니다.</p>
+<div class="chips"><span class="chip">수익 모델 · <b>무료 간이 진단 → 49,000원 전문가모드</b></span><span class="chip">유입 · 소상공인 커뮤니티 · 당근</span><span class="chip gold">연결 상품 49,000원</span></div>
+<ol class="flow"><li><b>1</b>광고 성과 숫자 입력</li><li><b>2</b>CTR·CPC·CPA·ROAS 계산</li><li><b>3</b>예산경보 + 액션 3개</li><li><b>4</b>결과 복사 · 전문가모드 업셀</li></ol>
+</div></section>
+<main><div class="wrap">
+<div class="layout">
+  <section class="card">
+    <h2>어제 광고 성과 입력</h2>
+    <p class="sub">광고 관리 화면에 보이는 숫자를 그대로 넣으면 됩니다.</p>
+    <div class="row2">
+      <label class="field"><span>일 예산 / 일 광고비 (원)</span><input id="budget" type="number" inputmode="numeric" value="30000" step="1000" min="0"></label>
+      <label class="field"><span>일 노출수 (회)</span><input id="imp" type="number" inputmode="numeric" value="5000" step="100" min="0"></label>
+    </div>
+    <div class="row2">
+      <label class="field"><span>일 클릭수 (회)</span><input id="clicks" type="number" inputmode="numeric" value="60" step="1" min="0"></label>
+      <label class="field"><span>일 전환수 (건)</span><input id="conv" type="number" inputmode="numeric" value="3" step="1" min="0"></label>
+    </div>
+    <div class="row2">
+      <label class="field"><span>객단가 (원)</span><input id="aov" type="number" inputmode="numeric" value="25000" step="1000" min="0"></label>
+      <label class="field"><span>목표 ROAS (%)</span><input id="target" type="number" inputmode="numeric" value="300" step="50" min="1"></label>
+    </div>
+    <button class="btn block" id="run" type="button">광고비 낭비 진단하기</button>
+    <p class="note">전환수는 '구매·예약·문의' 등 내가 정한 전환 기준으로 세어 주세요. 결과는 간이 진단 참고용입니다.</p>
+  </section>
+
+  <section class="card result">
+    <div class="res-head">
+      <h2>예산경보 · 진단 결과</h2>
+      <button class="btn ghost sm" type="button" data-copy="#outText" data-msg="진단 결과 복사 완료!">결과 복사</button>
+    </div>
+    <div class="big-metric" id="bigBox">
+      <span class="lbl">ROAS (광고 수익률)</span>
+      <span class="val" id="mRoas">—</span>
+      <span class="hint" id="mRoasHint"></span>
+    </div>
+    <div class="alert info" id="alert"></div>
+    <div class="kpis">
+      <div class="kpi"><div class="k">CTR</div><div class="v" id="kCtr">—</div><div class="s" id="kCtrS"></div></div>
+      <div class="kpi"><div class="k">CPC</div><div class="v" id="kCpc">—</div><div class="s" id="kCpcS"></div></div>
+      <div class="kpi"><div class="k">CPA</div><div class="v" id="kCpa">—</div><div class="s" id="kCpaS"></div></div>
+      <div class="kpi"><div class="k">전환율</div><div class="v" id="kCvr">—</div><div class="s" id="kCvrS"></div></div>
+    </div>
+
+    <h2 style="font-size:15px;margin:12px 0 2px">개선 액션 3개 (자동 도출)</h2>
+    <ol class="acts" id="acts"></ol>
+
+    <table class="tbl" style="margin-top:14px"><tbody id="tblBody"></tbody></table>
+
+    <div class="alert info" style="display:block">
+      <b>전문가모드 전용 안내</b><br>
+      이 도구는 누구나 무료로 쓰는 <b>간이 진단</b>입니다. 실제 당근 광고 계정 데이터를 OpenAPI로 불러와 매일 자동 성과 리포트와 예산경보를 받는 <b>전문가모드</b>는 아래 유료 프로그램에서 제공됩니다.
+    </div>
+    <div class="cta-box" style="margin-top:6px">
+      <div>
+        <div class="t">매일 아침 자동 성과 리포트가 필요하다면</div>
+        <p>「당근 광고 OpenAPI 성과 리포트·예산경보 프로그램 v1.0」 <span class="price">49,000원</span> — API 키를 넣으면 캠페인별 CTR·CPC·CPA·ROAS와 예산 소진 경보를 자동으로 뽑아 줍니다.</p>
+      </div>
+      <div class="btn-row">
+        <a class="btn" href="https://ctee.kr/item/store/137594" target="_blank" rel="noopener">당근 광고 성과 리포트 프로그램 · 49,000원 →</a>
+      </div>
+      <p class="note">이 무료 진단은 입력값 기준 참고용이며 실제 광고 성과를 보장하지 않습니다.</p>
+    </div>
+  </section>
+</div>
+<textarea id="outText" class="sr" readonly aria-hidden="true"></textarea>
+</div></main>
+<footer class="foot"><div class="wrap">본 도구의 계산·진단·문구는 참고·예시용이며 수익을 보장하지 않습니다. · 외부 리소스 없는 오프라인 HTML · AUTO MONEY LAB 2026</div></footer>
+<div id="toast" role="status" aria-live="polite"></div>
+<script>
+const $=(s,r=document)=>r.querySelector(s);
+const $$=(s,r=document)=>Array.from(r.querySelectorAll(s));
+const fmt=n=>(Math.round(Number(n)||0)).toLocaleString('ko-KR');
+const won=n=>fmt(n)+'원';
+function num(sel,def=0){const el=$(sel);if(!el)return def;const v=Number(String(el.value).replace(/,/g,''));return isFinite(v)?v:def;}
+function setText(sel,v){const el=$(sel);if(el)el.textContent=v;}
+function setHTML(sel,v){const el=$(sel);if(el)el.innerHTML=v;}
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function toast(msg){const t=$('#toast');if(!t)return;t.textContent=msg;t.classList.add('show');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('show'),2200);}
+async function copyText(txt,msg){
+  txt=String(txt==null?'':txt);
+  let ok=false;
+  try{if(navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(txt);ok=true;}}catch(e){}
+  if(!ok){const ta=document.createElement('textarea');ta.value=txt;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.top='-1000px';document.body.appendChild(ta);ta.select();try{ok=document.execCommand('copy');}catch(e){}ta.remove();}
+  toast(ok?(msg||'복사 완료!'):'복사 실패 — 길게 눌러 직접 복사해 주세요');
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-copy]');if(!b)return;
+  const sel=b.getAttribute('data-copy');const el=$(sel);if(!el)return;
+  const isField=(el.tagName==='TEXTAREA'||el.tagName==='INPUT');
+  copyText(isField?el.value:el.textContent,b.getAttribute('data-msg')||'복사 완료!');
+});
+
+
+function diagnose(){
+  const budget=Math.max(0,num('#budget'));
+  const imp=Math.max(0,num('#imp'));
+  const clicks=Math.max(0,num('#clicks'));
+  const conv=Math.max(0,num('#conv'));
+  const aov=Math.max(0,num('#aov'));
+  const target=Math.max(1,num('#target',300));
+  const ctr=imp>0?clicks/imp*100:0;
+  const cpc=clicks>0?budget/clicks:null;
+  const cvr=clicks>0?conv/clicks*100:0;
+  const cpa=conv>0?budget/conv:null;
+  const revenue=conv*aov;
+  const roas=budget>0?revenue/budget*100:0;
+  const allowedCpa=aov/(target/100);
+
+  const box=$('#bigBox');
+  box.className='big-metric'+(roas<100?' danger':(roas<200||roas<target?' warn':''));
+  setText('#mRoas',Math.round(roas)+'%');
+  setText('#mRoasHint',`일 매출 ${won(revenue)} / 일 광고비 ${won(budget)} · 목표 ROAS ${Math.round(target)}% · 월 순광고이익 ${(revenue-budget<0?'-':'')+won(Math.abs(revenue-budget)*30)}`);
+
+  setText('#kCtr',ctr.toFixed(2)+'%');
+  setText('#kCtrS',ctr<1?'1% 미만 · 소재 점검':(ctr<2?'1~2% · 개선 여지':'양호'));
+  setText('#kCpc',cpc==null?'—':won(cpc));
+  setText('#kCpcS',`일 예산이 클릭 ${fmt(clicks)}회에 소진`);
+  setText('#kCpa',cpa==null?'전환 없음':won(cpa));
+  setText('#kCpaS',`허용 CPA ${won(allowedCpa)}`);
+  setText('#kCvr',cvr.toFixed(1)+'%');
+  setText('#kCvrS',cvr<5?'5% 미만 · 랜딩 점검':'양호');
+
+  const a=$('#alert');
+  const dailyLoss=budget-revenue;
+  if(budget<=0){a.className='alert info';a.innerHTML='ℹ️ <div>일 예산을 입력하면 예산경보가 시작됩니다.</div>';}
+  else if(roas<100){a.className='alert danger';a.innerHTML=`🚨 <div><b>예산 소진 경고</b> — 일 광고비 ${won(budget)} > 일 매출 ${won(revenue)}. 이 속도면 하루 <b>${won(dailyLoss)}</b>, 한 달 <b>${won(dailyLoss*30)}</b> 적자입니다. 예산을 먼저 줄이세요.</div>`;}
+  else if(roas<200){a.className='alert warn';a.innerHTML=`🟡 <div><b>주의</b> — ROAS ${Math.round(roas)}%로 매출의 절반 가까이를 광고비로 쓰고 있습니다. 일 예산 상한을 정하고 성과 소재만 남기세요.</div>`;}
+  else if(roas<target){a.className='alert warn';a.innerHTML=`🟡 <div>목표 ROAS ${Math.round(target)}%까지 <b>${Math.round(target-roas)}%p</b> 부족합니다. 허용 CPA ${won(allowedCpa)} 이하로 전환 단가를 낮춰야 합니다.</div>`;}
+  else{a.className='alert ok';a.innerHTML=`✅ <div>ROAS <b>${Math.round(roas)}%</b>로 목표(${Math.round(target)}%) 이상입니다. 성과가 좋은 소재·시간대에 예산을 집중하세요.</div>`;}
+
+  const acts=[];
+  if(imp<=0||clicks<=0){acts.push({sev:0,t:'노출·클릭이 0회입니다. 먼저 동네 반경·관심사 타겟과 대표 이미지를 점검하세요.'});}
+  if(ctr<1){acts.push({sev:1,t:`CTR ${ctr.toFixed(2)}% — 1% 미만: 대표 이미지와 첫 문구를 바꾸고 타겟 반경을 좁혀 다시 테스트하세요.`});}
+  else if(ctr<2){acts.push({sev:2,t:`CTR ${ctr.toFixed(2)}% — 1~2% 구간: 잘 나온 소재 1개에 예산을 몰고 나머지 2개는 교체하세요.`});}
+  if(clicks>0&&(cpa===null||cpa>allowedCpa)){acts.push({sev:1,t:`CPA ${cpa==null?'—':won(cpa)} > 허용 CPA ${won(allowedCpa)}: 전환이 없는 시간대·키워드를 제외하고 입찰가를 낮추세요.`});}
+  if(clicks>0&&cvr<5){acts.push({sev:2,t:`전환율 ${cvr.toFixed(1)}% — 5% 미만: 프로필·대표 게시물 첫 화면에 가격·혜택·후기를 넣어 이탈을 줄이세요.`});}
+  if(roas<100&&budget>0){acts.push({sev:0,t:`ROAS ${Math.round(roas)}% — 광고비가 매출보다 큽니다. 예산을 30~50% 줄이고 전환되는 소재·타겟만 남기세요.`});}
+  else if(roas<200&&roas>=100){acts.push({sev:1,t:`ROAS ${Math.round(roas)}% — 광고비 비중이 높습니다. 일 예산 상한을 정하고 객단가·재구매를 올리세요.`});}
+  else if(roas>=200&&roas<target){acts.push({sev:2,t:`목표 ROAS ${Math.round(target)}%까지 ${Math.round(target-roas)}%p 부족: 성과 좋은 시간대에만 예산을 집중하세요.`});}
+  else if(roas>=target){acts.push({sev:3,t:`ROAS ${Math.round(roas)}%로 목표(${Math.round(target)}%) 이상: 성과 소재에 예산을 집중하고 유사 타겟·재방문으로 확장하세요.`});}
+  const pad=[
+    '주간 단위로 소재 3개를 교체 테스트하고 CPA·ROAS 변화를 기록하세요.',
+    '전환 1건당 허용 CPA(객단가÷목표 ROAS)를 정해 두고 초과하면 즉시 중단하세요.',
+    '프로필·대표 게시물에 가격·후기·혜택을 한눈에 보이게 정리하세요.'
+  ];
+  acts.sort((x,y)=>x.sev-y.sev);
+  const picked=[];acts.forEach(x=>{if(picked.length<3&&!picked.includes(x.t))picked.push(x.t);});
+  pad.forEach(p=>{if(picked.length<3&&!picked.includes(p))picked.push(p);});
+  $('#acts').innerHTML=picked.map((t,i)=>`<li><b>${i+1}</b><span>${t}</span></li>`).join('');
+
+  const rows=[
+    ['일 예산(광고비)',won(budget)],
+    ['일 노출 / 클릭',`${fmt(imp)}회 / ${fmt(clicks)}회`],
+    ['CTR (클릭률)',ctr.toFixed(2)+'%'],
+    ['CPC (클릭당 비용)',cpc==null?'—':won(cpc)],
+    ['일 전환 / 전환율',`${fmt(conv)}건 / ${cvr.toFixed(1)}%`],
+    ['CPA (전환당 비용)',cpa==null?'—':won(cpa)],
+    ['허용 CPA (객단가÷목표 ROAS)',won(allowedCpa)],
+    ['일 매출 (전환×객단가)',won(revenue)],
+    ['ROAS',Math.round(roas)+'%'],
+    ['월 환산 광고비 / 매출',`${won(budget*30)} / ${won(revenue*30)}`],
+    ['월 순광고이익 (매출−광고비)',(revenue-budget<0?'-':'')+won(Math.abs(revenue-budget)*30)]
+  ];
+  $('#tblBody').innerHTML=rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('');
+
+  const txt=`[당근 광고비 낭비 진단 결과]
+일 예산 ${won(budget)} · 노출 ${fmt(imp)} · 클릭 ${fmt(clicks)} · 전환 ${fmt(conv)} · 객단가 ${won(aov)}
+CTR ${ctr.toFixed(2)}% · CPC ${cpc==null?'—':won(cpc)} · CPA ${cpa==null?'—':won(cpa)} · 전환율 ${cvr.toFixed(1)}%
+ROAS ${Math.round(roas)}% (목표 ${Math.round(target)}%) · 일 매출 ${won(revenue)} · 월 순광고이익 ${(revenue-budget<0?'-':'')+won(Math.abs(revenue-budget)*30)}
+개선 액션 3개:
+1) ${picked[0]}
+2) ${picked[1]}
+3) ${picked[2]}
+※ 간이 진단 참고용이며 실제 성과는 계정·업종에 따라 다릅니다.`;
+  $('#outText').value=txt;
+}
+['#budget','#imp','#clicks','#conv','#aov','#target'].forEach(s=>{const el=$(s);el.addEventListener('input',diagnose);el.addEventListener('change',diagnose);});
+$('#run').addEventListener('click',diagnose);
+diagnose();
+</script>
+</body>
+</html>

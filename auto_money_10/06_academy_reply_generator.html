@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>학원장 학부모 응대 문구 자동 생성기 — 상황 6종 × 톤 3종 | AUTO MONEY LAB</title>
+<meta name="description" content="신규문의·수강료·결석·보강·재등록·클레임 상황과 톤을 고르면 카톡에 바로 붙여넣을 학부모 응대 문구를 즉시 생성하는 무료 도구.">
+<style>
+:root{
+  --ivory:#FBF8F3; --paper:#FFFFFF; --emerald:#146356; --emerald-d:#0E4A41;
+  --mint:#E7F1EE; --mint-2:#F2F8F6; --navy:#16212B; --navy-2:#33424E; --muted:#62717B;
+  --line:#E7DFD3; --line-2:#F0EAE1;
+  --gold:#A9741C; --gold-bg:#FBF1DC; --red:#B93A2C; --red-bg:#FBEAE7;
+  --amber:#9A6410; --amber-bg:#FCF3E0; --green:#177247; --green-bg:#E6F4EC;
+  --r-lg:20px; --r-md:14px; --r-sm:10px;
+  --shadow:0 1px 2px rgba(22,33,43,.04), 0 10px 28px rgba(22,33,43,.06);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ivory);color:var(--navy);
+  font-family:"Apple SD Gothic Neo","Pretendard","Noto Sans KR","Malgun Gothic",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  font-size:16px;line-height:1.6;word-break:keep-all;overflow-wrap:anywhere;overflow-x:hidden}
+a{color:var(--emerald);text-decoration:none}
+a:hover{text-decoration:underline}
+button,input,select,textarea{font:inherit;color:inherit}
+img{max-width:100%}
+.wrap{width:100%;max-width:1120px;margin:0 auto;padding:0 18px}
+.topbar{position:sticky;top:0;z-index:50;background:rgba(251,248,243,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line-2)}
+.topbar-in{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:54px}
+.back{display:inline-flex;align-items:center;gap:6px;font-weight:800;font-size:14px;padding:8px 13px;border-radius:999px;background:var(--paper);border:1px solid var(--line);white-space:nowrap;color:var(--navy)}
+.back:hover{text-decoration:none;border-color:var(--emerald);color:var(--emerald)}
+.brand{font-size:11px;letter-spacing:.1em;color:var(--muted);font-weight:800;white-space:nowrap}
+@media (max-width:440px){.brand{display:none}}
+.hero{padding:32px 0 8px}
+.hero .kicker{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:800;color:var(--emerald);background:var(--mint);padding:5px 11px;border-radius:999px;letter-spacing:.01em}
+.hero h1{font-size:clamp(25px,4.2vw,40px);line-height:1.22;margin:12px 0 10px;letter-spacing:-.02em}
+.hero .lead{font-size:16px;color:var(--navy-2);max-width:800px;margin:0 0 14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:5px 11px;color:var(--navy-2)}
+.chip b{color:var(--emerald);font-weight:800}
+.chip.gold{background:var(--gold-bg);border-color:#EBD6A8}
+.chip.gold b{color:var(--gold)}
+.flow{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:14px 0 0;font-size:12.5px;font-weight:700;color:var(--navy-2)}
+.flow li{display:inline-flex;align-items:center;gap:6px;background:var(--paper);border:1px solid var(--line);padding:6px 11px 6px 6px;border-radius:999px}
+.flow li b{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;background:var(--emerald);color:#fff;font-size:11px}
+main{padding-bottom:20px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:20px;align-items:start;margin-top:20px}
+@media (max-width:900px){.layout{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--shadow);padding:20px}
+.card h2{font-size:17px;margin:0 0 4px;letter-spacing:-.01em}
+.card .sub{font-size:13px;color:var(--muted);margin:0 0 16px}
+.field{display:block;margin-bottom:13px;min-width:0}
+.field>span{display:block;font-size:13px;font-weight:800;color:var(--navy-2);margin-bottom:6px}
+.field small{display:block;font-weight:500;color:var(--muted);font-size:12px;margin-top:5px;line-height:1.45}
+input[type=text],input[type=number],select,textarea{width:100%;min-height:46px;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;background:#fff;font-size:16px;outline:none;transition:border-color .15s, box-shadow .15s;appearance:none;-webkit-appearance:none}
+select{background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);background-position:calc(100% - 18px) 21px,calc(100% - 13px) 21px;background-size:5px 5px,5px 5px;background-repeat:no-repeat;padding-right:34px}
+input:focus,select:focus,textarea:focus{border-color:var(--emerald);box-shadow:0 0 0 3px rgba(20,99,86,.12)}
+input[type=number]{font-variant-numeric:tabular-nums}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.row2>.field{margin-bottom:13px}
+@media (max-width:360px){.row2{grid-template-columns:1fr}}
+.check{display:flex;align-items:center;gap:10px;min-height:44px;font-size:14px;font-weight:700;color:var(--navy-2);cursor:pointer}
+.check input{width:20px;height:20px;min-height:0;accent-color:var(--emerald);flex:0 0 auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 18px;border:0;border-radius:12px;background:var(--emerald);color:#fff;font-weight:800;font-size:15px;cursor:pointer;text-align:center;line-height:1.3;transition:background .15s, transform .05s;white-space:nowrap}
+.btn:hover{background:var(--emerald-d);text-decoration:none}
+.btn:active{transform:translateY(1px)}
+.btn.block{width:100%}
+.btn.ghost{background:var(--paper);color:var(--emerald);border:1.5px solid var(--emerald)}
+.btn.ghost:hover{background:var(--mint)}
+.btn.dark{background:var(--navy)}
+.btn.dark:hover{background:#0C151D}
+.btn.sm{min-height:40px;padding:0 14px;font-size:13.5px;border-radius:10px}
+.btn-row{display:flex;flex-wrap:wrap;gap:10px}
+.btn-row>.btn{flex:1 1 160px}
+.res-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:12px}
+.res-head h2{margin:0}
+.result .divider{height:1px;background:var(--line-2);margin:14px 0}
+.big-metric{display:flex;flex-direction:column;gap:2px;padding:14px 16px;border-radius:14px;background:var(--mint-2);border:1px solid #D5E6E1;margin-bottom:12px}
+.big-metric.warn{background:var(--amber-bg);border-color:#EFD9AC}
+.big-metric.danger{background:var(--red-bg);border-color:#EFC6BF}
+.big-metric .lbl{font-size:12.5px;color:var(--muted);font-weight:800}
+.big-metric .val{font-size:30px;font-weight:900;letter-spacing:-.02em;line-height:1.2;font-variant-numeric:tabular-nums}
+.big-metric .hint{font-size:12.5px;color:var(--muted)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin:10px 0 14px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:12px;padding:11px 12px;min-width:0}
+.kpi .k{font-size:12px;color:var(--muted);font-weight:700}
+.kpi .v{font-size:18px;font-weight:900;margin-top:2px;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.kpi .s{font-size:11.5px;color:var(--muted);line-height:1.4}
+.tbl{width:100%;border-collapse:collapse;font-size:14px}
+.tbl th,.tbl td{padding:9px 6px;border-bottom:1px solid var(--line-2);text-align:left;vertical-align:top}
+.tbl th{font-size:12px;color:var(--muted);font-weight:700}
+.tbl td:last-child,.tbl th:last-child{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tbl tr:last-child td{border-bottom:0;font-weight:800}
+.tbl.t-left td:last-child{text-align:left;white-space:normal}
+.alert{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:12px;font-size:13.5px;font-weight:700;margin:10px 0;line-height:1.5}
+.alert.ok{background:var(--green-bg);color:#12583A;border:1px solid #C6E5D2}
+.alert.warn{background:var(--amber-bg);color:#7A4E0C;border:1px solid #F0D9AC}
+.alert.danger{background:var(--red-bg);color:#8E2A1E;border:1px solid #EFC4BD}
+.alert.info{background:var(--mint-2);color:#134E45;border:1px solid #CFE3DE}
+.badge{display:inline-block;font-size:12px;font-weight:800;padding:3px 9px;border-radius:999px;white-space:nowrap;line-height:1.5}
+.badge.green{background:var(--green-bg);color:var(--green)}
+.badge.amber{background:var(--amber-bg);color:var(--amber)}
+.badge.red{background:var(--red-bg);color:var(--red)}
+.badge.mint{background:var(--mint);color:var(--emerald)}
+.badge.navy{background:var(--navy);color:#fff}
+.locked{position:relative;border-radius:14px;border:1px dashed #C9BFAE;background:#FFFDF8;padding:14px 16px;overflow:hidden;margin:12px 0}
+.locked .lk-line{filter:blur(5px);user-select:none;font-size:14px;color:var(--navy-2);line-height:1.85}
+.locked .lk-over{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:2px;background:rgba(255,253,248,.38);font-weight:900;font-size:13.5px;color:var(--navy);text-align:center;padding:0 14px}
+.locked .lk-over small{font-weight:600;color:var(--muted);font-size:12px}
+.cta-box{display:flex;flex-direction:column;gap:12px;margin-top:16px;padding:16px;border-radius:16px;background:linear-gradient(135deg,#F2F8F6,#FBF6EA);border:1px solid #DCE9E4}
+.cta-box .t{font-weight:900;font-size:15px}
+.cta-box p{margin:4px 0 0;font-size:13.5px;color:var(--navy-2)}
+.cta-box .price{font-weight:900;color:var(--gold)}
+.cta-box .btn-row .btn{flex:1 1 190px;white-space:normal}
+.note{font-size:12px;color:var(--muted);line-height:1.55;margin:10px 0 0}
+.sr{position:absolute!important;left:-9999px;top:0;width:1px;height:1px;opacity:0;pointer-events:none}
+.foot{border-top:1px solid var(--line-2);margin-top:30px;padding:18px 0 40px;font-size:12.5px;color:var(--muted);line-height:1.6}
+#toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,18px);background:var(--navy);color:#fff;padding:11px 18px;border-radius:999px;font-size:14px;font-weight:700;opacity:0;pointer-events:none;transition:.2s;z-index:99;max-width:calc(100vw - 32px);text-align:center}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+pre.code{white-space:pre-wrap;word-break:break-word;background:#F7F4EE;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:13px;line-height:1.65;margin:0;max-height:340px;overflow:auto;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.stack>*+*{margin-top:12px}
+@media (max-width:560px){
+  .res-head{flex-wrap:wrap}
+  .res-head>.btn, .res-head>.btn-row{width:100%;flex:1 1 100%}
+  .res-head>.btn-row .btn{flex:1 1 0;min-width:0;padding:0 10px}
+  .res-head h2{flex:1 1 auto}
+}
+
+.bubble{white-space:pre-wrap;background:#FFFDF8;border:1px solid var(--line);border-radius:18px 18px 18px 5px;padding:15px 16px;font-size:14.5px;line-height:1.72;color:var(--navy);margin:10px 0 4px;min-height:120px}
+.meta-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:2px}
+.meta-row .len{font-size:12px;color:var(--muted);font-weight:700;margin-left:auto}
+.presets{display:flex;flex-wrap:wrap;gap:6px;margin:-2px 0 12px}
+.presets button{min-height:36px;padding:0 11px;border-radius:999px;border:1px solid var(--line);background:#FFFDF9;font-size:12.5px;font-weight:700;color:var(--navy-2);cursor:pointer}
+.presets button:hover{border-color:var(--emerald);color:var(--emerald)}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="wrap topbar-in"><a class="back" href="index.html">← 통합 대시보드로</a><span class="brand">AUTO MONEY LAB · 실동작 샘플 10</span></div></header>
+<section class="hero"><div class="wrap">
+<span class="kicker">06 · 학원장 학부모 응대 문구</span>
+<h1>학원장 학부모 응대 문구 자동 생성기</h1>
+<p class="lead">상황(신규문의·수강료·결석·보강·재등록·클레임)과 톤(따뜻함·단호함·정중함)을 고르고 학원명·학생명을 넣으면, 카톡에 바로 붙여넣을 응대 문구가 즉시 완성됩니다.</p>
+<div class="chips"><span class="chip">수익 모델 · <b>무료 샘플 → 19,900원 템플릿 50종</b></span><span class="chip">유입 · 학원장 카페 · 블로그</span><span class="chip gold">연결 상품 19,900원 · 무료 샘플</span></div>
+<ol class="flow"><li><b>1</b>상황·톤 선택</li><li><b>2</b>학원명·학생명 입력</li><li><b>3</b>문구 자동 생성</li><li><b>4</b>원클릭 복사 · 템플릿 업셀</li></ol>
+</div></section>
+<main><div class="wrap">
+<div class="layout">
+  <section class="card">
+    <h2>상황·톤 선택</h2>
+    <p class="sub">상황 6종 × 톤 3종 — 고르는 순간 문구가 새로 만들어집니다.</p>
+    <div class="row2">
+      <label class="field"><span>상황</span>
+        <select id="situation">
+          <option value="new">신규 문의</option><option value="fee">수강료 문의</option><option value="absent">결석</option>
+          <option value="make">보강</option><option value="renew">재등록</option><option value="claim">클레임(불만)</option>
+        </select></label>
+      <label class="field"><span>톤</span>
+        <select id="tone">
+          <option value="warm">따뜻함</option><option value="firm">단호함</option><option value="polite">정중함</option>
+        </select></label>
+    </div>
+    <div class="row2">
+      <label class="field"><span>학원명</span><input id="academy" type="text" value="정미학원" autocomplete="off"></label>
+      <label class="field"><span>학생 이름</span><input id="student" type="text" value="서준" autocomplete="off"></label>
+    </div>
+    <label class="field"><span>담당 이름 (선택)</span><input id="teacher" type="text" value="김선생" autocomplete="off">
+      <small>비워 두면 '담당 선생님'으로 표시됩니다.</small></label>
+    <label class="field"><span>추가 메모 (선택)</span><input id="memo" type="text" value="" placeholder="예: 토요일 오전 보강 가능합니다" autocomplete="off">
+      <small>문구 중간에 한 줄로 들어갑니다.</small></label>
+    <div class="presets" aria-label="메모 빠른 입력">
+      <button type="button" data-memo="토요일 오전 10시 보강 가능합니다.">토요일 보강</button>
+      <button type="button" data-memo="다음 달 수업 시간은 그대로 유지됩니다.">시간 유지</button>
+      <button type="button" data-memo="교재비는 별도입니다.">교재비 별도</button>
+      <button type="button" data-memo="">메모 지우기</button>
+    </div>
+    <button class="btn block" id="run" type="button">응대 문구 생성하기</button>
+    <p class="note">문구는 템플릿 예시입니다. 학원 규정(보강 기한·환불 규정 등)에 맞게 보낸 뒤 꼭 확인하세요.</p>
+  </section>
+
+  <section class="card result">
+    <div class="res-head">
+      <h2>카톡에 붙여넣을 응대 문구</h2>
+      <button class="btn ghost sm" type="button" data-copy="#outText" data-msg="응대 문구 복사 완료!">문구 복사</button>
+    </div>
+    <div class="meta-row">
+      <span class="badge mint" id="sitBadge">신규 문의</span>
+      <span class="badge navy" id="toneBadge">따뜻함</span>
+      <span class="len" id="lenInfo"></span>
+    </div>
+    <div class="bubble" id="bubble"></div>
+
+    <div class="cta-box">
+      <div>
+        <div class="t">상황별 문구를 더 많이 쓰고 싶다면</div>
+        <p>무료 샘플 10종으로 먼저 써 보고, <b>「학원 응대 문구 템플릿 50종」</b> <span class="price">19,900원</span>으로 신규문의·수강료·결석·보강·재등록·클레임 전 상황을 채워 두세요.</p>
+      </div>
+      <div class="btn-row">
+        <a class="btn" href="https://ctee.kr/item/store/137572" target="_blank" rel="noopener">학원 응대 문구 50종 · 19,900원 →</a>
+        <a class="btn ghost" href="https://ctee.kr/item/store/137571" target="_blank" rel="noopener">무료 샘플 10종 받기 →</a>
+      </div>
+      <p class="note">위 문구는 예시 템플릿이며, 실제 발송 전 학원 정책과 사실관계를 확인해 주세요.</p>
+    </div>
+  </section>
+</div>
+<textarea id="outText" class="sr" readonly aria-hidden="true"></textarea>
+</div></main>
+<footer class="foot"><div class="wrap">본 도구의 계산·진단·문구는 참고·예시용이며 수익을 보장하지 않습니다. · 외부 리소스 없는 오프라인 HTML · AUTO MONEY LAB 2026</div></footer>
+<div id="toast" role="status" aria-live="polite"></div>
+<script>
+const $=(s,r=document)=>r.querySelector(s);
+const $$=(s,r=document)=>Array.from(r.querySelectorAll(s));
+const fmt=n=>(Math.round(Number(n)||0)).toLocaleString('ko-KR');
+const won=n=>fmt(n)+'원';
+function num(sel,def=0){const el=$(sel);if(!el)return def;const v=Number(String(el.value).replace(/,/g,''));return isFinite(v)?v:def;}
+function setText(sel,v){const el=$(sel);if(el)el.textContent=v;}
+function setHTML(sel,v){const el=$(sel);if(el)el.innerHTML=v;}
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function toast(msg){const t=$('#toast');if(!t)return;t.textContent=msg;t.classList.add('show');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('show'),2200);}
+async function copyText(txt,msg){
+  txt=String(txt==null?'':txt);
+  let ok=false;
+  try{if(navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(txt);ok=true;}}catch(e){}
+  if(!ok){const ta=document.createElement('textarea');ta.value=txt;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.top='-1000px';document.body.appendChild(ta);ta.select();try{ok=document.execCommand('copy');}catch(e){}ta.remove();}
+  toast(ok?(msg||'복사 완료!'):'복사 실패 — 길게 눌러 직접 복사해 주세요');
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-copy]');if(!b)return;
+  const sel=b.getAttribute('data-copy');const el=$(sel);if(!el)return;
+  const isField=(el.tagName==='TEXTAREA'||el.tagName==='INPUT');
+  copyText(isField?el.value:el.textContent,b.getAttribute('data-msg')||'복사 완료!');
+});
+
+
+const SIT_NAME={new:'신규 문의',fee:'수강료 문의',absent:'결석',make:'보강',renew:'재등록',claim:'클레임(불만)'};
+const TONE_NAME={warm:'따뜻함',firm:'단호함',polite:'정중함'};
+const TPL={
+ new:{
+  warm:`[${'${ac}'}] 안녕하세요, 학부모님! 문의해 주셔서 감사합니다 😊\n${'${st}'} 학생이 다닐 수 있는 반과 시간표를 확인해서 맞춰드리려 합니다.\n아이 학년과 희망 과목, 가능한 요일·시간을 알려 주시면 바로 가능한 반과 수강료를 안내해 드릴게요.${'${memo}'}\n편하실 때 방문 상담도 가능합니다. 언제든 편하게 물어봐 주세요!\n${'${ac}'} ${'${tc}'} 드림`,
+  firm:`[${'${ac}'}] 안녕하세요. 수강 문의 감사합니다.\n등록 가능한 반과 잔여 좌석은 매주 변동되므로, 아래 세 가지를 먼저 회신해 주셔야 정확히 안내드릴 수 있습니다.\n1) 학생 학년  2) 희망 과목  3) 상담 가능한 요일·시간\n확인되는 대로 24시간 안에 가능한 반과 수강료를 안내드리겠습니다.${'${memo}'}\n${'${ac}'} ${'${tc}'}`,
+  polite:`[${'${ac}'}] 안녕하세요, 학부모님. 문의해 주셔서 감사합니다.\n${'${st}'} 학생의 수강 가능 여부를 확인하기 위해 학년, 희망 과목, 가능한 시간대를 알려 주시면 정확한 반과 수강료를 안내해 드리겠습니다.${'${memo}'}\n방문 상담을 원하시는 경우 원하시는 날짜와 시간을 함께 말씀해 주시기 바랍니다.\n감사합니다. ${'${ac}'} ${'${tc}'} 드림`
+ },
+ fee:{
+  warm:`[${'${ac}'}] 안녕하세요, 학부모님! 수강료 문의 감사합니다 😊\n수강료는 학년과 반, 주당 수업 횟수에 따라 달라집니다.\n${'${st}'} 학생이 희망하는 반과 시간을 알려 주시면 교재비 포함 여부와 할인까지 확인해서 정확한 금액을 안내드릴게요.${'${memo}'}\n부담되시는 부분도 편하게 말씀해 주세요. 최대한 맞춰드리겠습니다.\n${'${ac}'} ${'${tc}'} 드림`,
+  firm:`[${'${ac}'}] 안녕하세요. 수강료 문의에 답변드립니다.\n수강료는 학년·반·주당 수업 횟수에 따라 다르며, 희망 반과 시간을 확인한 뒤 정확한 금액과 납부 일정을 안내해 드립니다.\n희망 반·시간을 회신해 주시면 확정 금액을 바로 안내드리겠습니다. 공지된 기준 외의 할인은 적용되지 않습니다.${'${memo}'}\n${'${ac}'} ${'${tc}'}`,
+  polite:`[${'${ac}'}] 안녕하세요, 학부모님. 수강료 문의에 대해 안내드립니다.\n수강료는 학년과 반, 주당 수업 횟수에 따라 달라집니다.\n희망하시는 반과 시간대를 알려 주시면 교재비 포함 정확한 수강료와 할인 적용 여부를 안내해 드리겠습니다.${'${memo}'}\n자세한 사항은 원내로 문의해 주시기 바랍니다.\n감사합니다. ${'${ac}'} ${'${tc}'} 드림`
+ },
+ absent:{
+  warm:`[${'${ac}'}] 학부모님, ${'${st}'} 학생 결석 연락 잘 받았어요.\n많이 아프지 않길 바라고, 오늘 나간 진도와 숙제는 따로 챙겨드릴게요.\n다음 수업 전까지 푹 쉬고, 보강이 필요하면 편하게 말씀해 주세요 😊${'${memo}'}\n${'${ac}'} ${'${tc}'} 드림`,
+  firm:`[${'${ac}'}] ${'${st}'} 학생 결석 연락 확인했습니다.\n결석한 수업의 진도는 다음 수업 전에 따라올 수 있도록 보강 안내를 드립니다.\n보강은 사전 예약제로 진행되며 정해진 기간 안에만 가능합니다. 가능하신 보강 시간을 회신해 주세요.${'${memo}'}\n${'${ac}'} ${'${tc}'}`,
+  polite:`[${'${ac}'}] 학부모님, ${'${st}'} 학생의 결석 연락 확인하였습니다.\n결석한 날의 진도와 과제는 다음 수업 전에 안내해 드리겠습니다.\n보강 일정은 원내 일정에 따라 조정되므로, 가능하신 요일과 시간을 알려 주시면 확인 후 연락드리겠습니다.${'${memo}'}\n감사합니다. ${'${ac}'} ${'${tc}'} 드림`
+ },
+ make:{
+  warm:`[${'${ac}'}] 학부모님, ${'${st}'} 학생 보강 일정 안내드려요 😊\n아이가 부담 갖지 않게 꼭 필요한 부분만 짧고 집중적으로 진행할게요.\n가능하신 요일과 시간을 편하게 알려 주시면 맞춰서 잡아드릴게요.${'${memo}'}\n${'${ac}'} ${'${tc}'} 드림`,
+  firm:`[${'${ac}'}] ${'${st}'} 학생 보강 안내드립니다.\n보강은 사전 예약된 시간에만 진행되며, 당일 취소 시 다음 보강 기회가 제한될 수 있습니다.\n안내드린 보강 시간 중 가능한 시간을 오늘 안으로 회신해 주세요. 무단 불참 시 별도 보강은 제공되지 않습니다.${'${memo}'}\n${'${ac}'} ${'${tc}'}`,
+  polite:`[${'${ac}'}] 학부모님, ${'${st}'} 학생 보강 일정을 안내드립니다.\n보강은 원내 일정에 따라 제한된 시간대에 진행되므로, 가능하신 시간을 회신해 주시면 확인 후 확정해 드리겠습니다.\n부득이하게 참석이 어려우실 경우 하루 전까지 알려 주시기 바랍니다.${'${memo}'}\n감사합니다. ${'${ac}'} ${'${tc}'} 드림`
+ },
+ renew:{
+  warm:`[${'${ac}'}] 학부모님, 이번 달도 ${'${st}'} 학생과 함께할 수 있어 감사해요 😊\n다음 달 수업은 지금 시간 그대로 유지할지, 바꿀지 편하게 알려 주세요.\n좌석 확보를 위해 이번 주 안에 회신해 주시면 감사하겠습니다!${'${memo}'}\n${'${ac}'} ${'${tc}'} 드림`,
+  firm:`[${'${ac}'}] 다음 달 반 편성을 위해 ${'${st}'} 학생의 재등록 의사를 이번 주 금요일까지 회신해 주세요.\n미회신 시 좌석이 다른 학생에게 배정될 수 있습니다.\n재등록을 원하시면 아이 이름과 유지 또는 변경할 시간을 답변해 주시기 바랍니다.${'${memo}'}\n${'${ac}'} ${'${tc}'}`,
+  polite:`[${'${ac}'}] 학부모님, ${'${st}'} 학생의 다음 달 수강을 위한 재등록 안내드립니다.\n다음 달 반 편성을 위해 이번 주 내로 재등록 의사를 알려 주시면 좌석을 우선 확보해 드리겠습니다.\n시간 변경을 원하시면 함께 말씀해 주시기 바랍니다.${'${memo}'}\n감사합니다. ${'${ac}'} ${'${tc}'} 드림`
+ },
+ claim:{
+  warm:`[${'${ac}'}] 학부모님, ${'${st}'} 학생 관련 불편하셨던 점 말씀해 주셔서 감사합니다.\n먼저 마음 불편하게 해드려 죄송합니다 🙏\n말씀해 주신 내용은 제가 직접 확인해서 이번 주 안에 처리 결과를 꼭 다시 연락드리겠습니다.${'${memo}'}\n조금만 시간 주시면 감사하겠습니다.\n${'${ac}'} ${'${tc}'} 드림`,
+  firm:`[${'${ac}'}] ${'${st}'} 학생 관련 말씀하신 내용 확인했습니다.\n원내 기록과 담당 선생님을 통해 사실관계를 확인한 뒤 3일 이내에 정리해서 답변드리겠습니다.\n구체적인 날짜와 상황을 알려 주시면 더 정확히 처리할 수 있습니다. 원내 규정에 따라 처리하겠습니다.${'${memo}'}\n${'${ac}'} ${'${tc}'}`,
+  polite:`[${'${ac}'}] 학부모님, ${'${st}'} 학생 관련 불편을 드려 죄송합니다.\n말씀해 주신 내용을 바탕으로 담당자와 사실관계를 확인한 후 3일 이내에 처리 방안을 안내드리겠습니다.\n추가로 확인이 필요한 부분이 있으면 별도로 연락드리겠습니다. 다시 한번 송구합니다.${'${memo}'}\n${'${ac}'} ${'${tc}'} 드림`
+ }
+};
+function build(){
+  const sit=$('#situation').value, tone=$('#tone').value;
+  const ac=($('#academy').value||'학원').trim();
+  const st=($('#student').value||'학생').trim();
+  const tc=($('#teacher').value||'').trim()||'담당 선생님';
+  const memoRaw=($('#memo').value||'').trim();
+  const memo=memoRaw?'\n'+memoRaw:'';
+  const t=TPL[sit][tone]
+    .split('${ac}').join(ac).split('${st}').join(st).split('${tc}').join(tc).split('${memo}').join(memo);
+  $('#bubble').textContent=t;
+  $('#outText').value=t;
+  setText('#sitBadge',SIT_NAME[sit]);
+  setText('#toneBadge',TONE_NAME[tone]);
+  setText('#lenInfo',t.length+'자 · 복사해서 카톡에 붙여넣으세요');
+}
+['#situation','#tone','#academy','#student','#teacher','#memo'].forEach(s=>{
+  const el=$(s);el.addEventListener('input',build);el.addEventListener('change',build);
+});
+$('#run').addEventListener('click',build);
+$$('.presets button').forEach(b=>b.addEventListener('click',()=>{$('#memo').value=b.dataset.memo;build();}));
+build();
+</script>
+</body>
+</html>
