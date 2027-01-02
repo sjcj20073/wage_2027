@@ -270,6 +270,38 @@
   .guide-btn:focus-visible{outline:2px solid var(--emerald);outline-offset:2px}
   #channels{scroll-margin-top:14px}
 
+
+  /* ---------- Free: morning meditation & indoor home training ---------- */
+  .free-section{display:flex;flex-direction:column}
+  .free-card{
+    display:flex;flex-direction:column;gap:13px;
+    padding:20px 16px 16px;background:var(--paper);
+    border:1px solid #C9DED9;border-radius:var(--r-lg);
+    box-shadow:var(--shadow);
+  }
+  .free-head{display:flex;flex-direction:column;gap:5px}
+  .free-kicker{display:flex;align-items:center;gap:7px;font-size:11.5px;font-weight:800;letter-spacing:-.01em;color:var(--emerald)}
+  .free-kicker::before{content:"";width:14px;height:2px;border-radius:2px;background:var(--emerald)}
+  .free-heading{margin:0;font-size:20px;font-weight:800;line-height:1.3;letter-spacing:-.035em;color:var(--navy)}
+  .free-lead{margin:0;font-size:13px;line-height:1.55;letter-spacing:-.012em;color:var(--muted);word-break:keep-all}
+  .free-item{display:flex;flex-direction:column;gap:6px;padding:13px 12px 12px;background:var(--mint-2);border:1px solid var(--line);border-radius:var(--r-md)}
+  .free-tag{align-self:flex-start;font-size:10.5px;font-weight:800;letter-spacing:.01em;color:var(--emerald);background:var(--mint);padding:2px 7px;border-radius:999px;white-space:nowrap}
+  .free-title{margin:0;font-size:14.5px;font-weight:800;line-height:1.35;letter-spacing:-.025em;color:var(--navy)}
+  .free-desc{margin:0;font-size:12px;line-height:1.5;color:var(--muted);letter-spacing:-.01em;word-break:keep-all}
+  .free-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px}
+  .free-btn{
+    display:flex;align-items:center;justify-content:center;gap:6px;
+    min-height:52px;padding:12px 10px;border-radius:10px;
+    font-size:13.5px;font-weight:800;letter-spacing:-.015em;text-decoration:none;
+    transition:background-color .18s ease,border-color .18s ease,color .18s ease;
+  }
+  .free-btn.is-primary{background:var(--emerald);color:#fff}
+  .free-btn.is-primary:hover{background:var(--emerald-d)}
+  .free-btn.is-sub{background:var(--paper);color:var(--emerald);border:1px solid var(--emerald)}
+  .free-btn.is-sub:hover{background:var(--mint)}
+  .free-btn:focus-visible{outline:2px solid var(--emerald);outline-offset:2px}
+  .free-note{margin:0;font-size:11.5px;line-height:1.5;color:var(--muted);letter-spacing:-.005em;word-break:keep-all}
+
   /* ---------- Index / Link sections ---------- */
   .index-section{display:flex;flex-direction:column}
   .index-heading{
@@ -443,6 +475,58 @@
           </div>
         </li>
       </ul>
+    </div>
+  </section>
+
+  <section class="free-section" id="free-morning" aria-labelledby="free-heading">
+    <div class="free-card">
+      <div class="free-head">
+        <span class="free-kicker">무료 자료 · 0원 · 로그인 없이</span>
+        <h2 class="free-heading" id="free-heading">🧘 새해 아침 명상 · 실내 홈트 무료 자료</h2>
+        <p class="free-lead">1월 1일부터 매일 아침 5분. 두 가지 무료 PDF와 1장 루틴표를 그대로 열어 보거나 저장하세요. 청람(Cheongram)이 만든 A4 인쇄용 자료입니다.</p>
+      </div>
+
+      <div class="free-item">
+        <span class="free-tag">PDF · 11쪽 · A4</span>
+        <h3 class="free-title">아침 5~10분 호흡·명상 가이드</h3>
+        <p class="free-desc">기상 직후 5분 버전 · 10분 버전(4-4-6 호흡 → 바디스캔 → 오늘의 한 줄 다짐) · 초보자 실수 7 · 30일 기록표 · 안전 안내</p>
+        <div class="free-btns">
+          <a class="free-btn is-primary" href="free/morning_meditation_guide_5_10min.pdf" target="_blank" rel="noopener noreferrer" aria-label="아침 5~10분 호흡·명상 가이드 PDF 새 창에서 열기">PDF 열기</a>
+          <a class="free-btn is-sub" href="free/morning_meditation_guide_5_10min.pdf" download aria-label="아침 5~10분 호흡·명상 가이드 PDF 내려받기">PDF 내려받기</a>
+        </div>
+      </div>
+
+      <div class="free-item">
+        <span class="free-tag">PDF · 12쪽 · A4</span>
+        <h3 class="free-title">층간소음 없는 실내 홈트 20분 루틴</h3>
+        <p class="free-desc">점프 없음 · 의자 하나 · 60대·초보 안전 버전 · 워밍업 3분 → 하체·코어·상체 12분 → 쿨다운 5분 · 주간 배치표 · 5분 회복 버전 · 4주 체크표</p>
+        <div class="free-btns">
+          <a class="free-btn is-primary" href="free/indoor_hometrain_20min_routine.pdf" target="_blank" rel="noopener noreferrer" aria-label="층간소음 없는 실내 홈트 20분 루틴 PDF 새 창에서 열기">PDF 열기</a>
+          <a class="free-btn is-sub" href="free/indoor_hometrain_20min_routine.pdf" download aria-label="층간소음 없는 실내 홈트 20분 루틴 PDF 내려받기">PDF 내려받기</a>
+        </div>
+      </div>
+
+      <div class="free-item">
+        <span class="free-tag">PNG · 2480×3508 · A4 300dpi</span>
+        <h3 class="free-title">벽에 붙이는 실내 홈트 20분 루틴표</h3>
+        <p class="free-desc">한 장으로 보는 12개 동작과 요일별 배치 · 인쇄해서 벽에 붙이거나 휴대폰에 저장하세요</p>
+        <div class="free-btns">
+          <a class="free-btn is-primary" href="free/indoor_hometrain_1page_poster.png" target="_blank" rel="noopener noreferrer" aria-label="벽에 붙이는 실내 홈트 20분 루틴표 이미지 새 창에서 열기">이미지 열기</a>
+          <a class="free-btn is-sub" href="free/indoor_hometrain_1page_poster.png" download aria-label="벽에 붙이는 실내 홈트 20분 루틴표 이미지 저장">이미지 저장</a>
+        </div>
+      </div>
+
+      <div class="free-item">
+        <span class="free-tag">PNG · 1654×2340 · 휴대폰 저장용</span>
+        <h3 class="free-title">아침 명상 휴대폰 치트시트</h3>
+        <p class="free-desc">5분 버전 5단계 · 10분 버전 3구간 · 4-4-6 호흡 사흘 적응 · 오늘의 한 줄 예시를 한 장에</p>
+        <div class="free-btns">
+          <a class="free-btn is-primary" href="free/morning_meditation_1page_card.png" target="_blank" rel="noopener noreferrer" aria-label="아침 명상 휴대폰 치트시트 이미지 새 창에서 열기">이미지 열기</a>
+          <a class="free-btn is-sub" href="free/morning_meditation_1page_card.png" download aria-label="아침 명상 휴대폰 치트시트 이미지 저장">이미지 저장</a>
+        </div>
+      </div>
+
+      <p class="free-note">가족·친구에게 그대로 나누어 주셔도 좋습니다 · 일반 생활 안내이며 의학적 진단·치료를 대신하지 않습니다. 어지럼·통증·숨가쁨이 있으면 즉시 멈추세요.</p>
     </div>
   </section>
 
